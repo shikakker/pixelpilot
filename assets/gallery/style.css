@@ -33,8 +33,8 @@
 .mbr-gallery .icon-video::before {
   content: '\e95c'; }
 
-.mbr-gallery .mbr-gallery-item > div:hover .icon-focus,
-.mbr-gallery .mbr-gallery-item > div:hover .icon-video {
+.mbr-gallery .mbr-gallery-item > :is(div, .gallery-thumbnail):is(:hover, :focus-visible) .icon-focus,
+.mbr-gallery .mbr-gallery-item > :is(div, .gallery-thumbnail):is(:hover, :focus-visible) .icon-video {
   opacity: 1; }
 
 .mbr-gallery .mbr-gallery-item img {
@@ -43,14 +43,26 @@
   -webkit-transition: .2s opacity ease-in-out;
   transition: .2s opacity ease-in-out; }
 
-.mbr-gallery .mbr-gallery-item > div:hover img {
+.mbr-gallery .mbr-gallery-item > :is(div, .gallery-thumbnail):is(:hover, :focus-visible) img {
   opacity: 1; }
 
-.mbr-gallery .mbr-gallery-item > div {
+.mbr-gallery .mbr-gallery-item > :is(div, .gallery-thumbnail) {
   background: #fff;
   display: block;
   outline: none;
   position: relative; }
+
+/* Keep button thumbnails visually identical to the archived gallery tiles. */
+.mbr-gallery .gallery-thumbnail {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+.mbr-gallery .mbr-gallery-item > .gallery-thumbnail:focus-visible {
+  outline: 3px solid #147ac2;
+  outline-offset: -3px;
+}
 
 .mbr-gallery .mbr-gallery-item .icon {
   -webkit-transform: translateX(-50%) translateY(-50%);
@@ -82,13 +94,13 @@
   margin-left: 0;
   margin-top: 34.5px; }
 
-.mbr-gallery .mbr-gallery-item > div:hover .icon {
+.mbr-gallery .mbr-gallery-item > :is(div, .gallery-thumbnail):is(:hover, :focus-visible) .icon {
   opacity: 1; }
 
-.mbr-gallery .mbr-gallery-item > div:hover::before {
+.mbr-gallery .mbr-gallery-item > :is(div, .gallery-thumbnail):is(:hover, :focus-visible)::before {
   opacity: .9; }
 
-.mbr-gallery .mbr-gallery-item > div:hover .mbr-gallery-title {
+.mbr-gallery .mbr-gallery-item > :is(div, .gallery-thumbnail):is(:hover, :focus-visible) .mbr-gallery-title {
   background: transparent !important; }
 
 /* remove spacing */
@@ -388,7 +400,7 @@
     margin-bottom: 0;
     list-style: none; }
 
-.mbr-gallery-item > div {
+.mbr-gallery-item > :is(div, .gallery-thumbnail) {
   position: relative; }
 
 .mbr-gallery-item--p1 {
