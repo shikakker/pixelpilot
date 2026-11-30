@@ -24,3 +24,15 @@ test('archive keeps its original media/gallery and a truthful nonfunctional cont
   assert.match(source, /id="form1-l"/);
   assert.match(source, /Архивный проект PixelPilot/);
 });
+
+test('all eight gallery images are reachable through labeled native buttons', () => {
+  const gallery = source.slice(source.indexOf('id="gallery2-7"'), source.indexOf('id="form1-l"'));
+  const triggers = [...gallery.matchAll(/<button\b[^>]*data-toggle="modal"[^>]*>/g)];
+  assert.equal(triggers.length, 8, 'gallery thumbnails must be real buttons rather than mouse-only divs');
+  for (const [index, [button]] of triggers.entries()) {
+    assert.match(button, /type="button"/);
+    assert.match(button, /aria-label="[^"]+"/);
+    assert.match(button, /data-target="#lb-gallery2-7"/);
+    assert.ok(button.includes(`data-slide-to="${index}"`));
+  }
+});
