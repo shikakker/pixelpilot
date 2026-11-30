@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - revive/pixelpilot-2026
+      - 'dot/pixelpilot-archive-*'
   pull_request:
     branches:
       - master
+      - revive/pixelpilot-2026
 
 permissions:
   contents: read
