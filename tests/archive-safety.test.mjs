@@ -36,3 +36,16 @@ test('all eight gallery images are reachable through labeled native buttons', ()
     assert.ok(button.includes(`data-slide-to="${index}"`));
   }
 });
+
+test('all five down arrows are named native links to focusable next sections', () => {
+  const expected = ['header6-u', 'header2-v', 'header2-w', 'header2-x', 'gallery2-7'];
+  const links = [...source.matchAll(/<div class="mbr-arrow[^"]*"([^>]*)>\s*<a([^>]*)>/g)];
+  assert.equal(links.length, expected.length);
+  for (const [index, [, wrapper, link]] of links.entries()) {
+    assert.doesNotMatch(wrapper, /aria-hidden="true"/);
+    assert.match(wrapper, /data-archive-section-arrow/);
+    assert.match(link, /aria-label="[^"]+"/);
+    assert.ok(link.includes(`href="#${expected[index]}"`));
+    assert.ok(source.includes(`id="${expected[index]}" tabindex="-1" data-archive-section-target`));
+  }
+});

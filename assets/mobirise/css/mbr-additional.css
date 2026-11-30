@@ -610,6 +610,20 @@ a:hover {
 .mbr-arrow a {
   color: #ffffff;
 }
+[data-archive-section-arrow] > a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+[data-archive-section-arrow] > a:focus-visible {
+  animation: none;
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+[data-archive-section-target] {
+  scroll-margin-top: 72px;
+}
 @media (max-width: 767px) {
   .mbr-arrow {
     display: none;

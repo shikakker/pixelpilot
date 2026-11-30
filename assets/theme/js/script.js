@@ -453,6 +453,9 @@
                 try {
                     var target = e.target;
 
+                    // Keep native fragment navigation and its keyboard focus.
+                    if ($(target).closest('[data-archive-section-arrow]').length) return;
+
                     if ($(target).parents().hasClass('carousel')) {
                         return;
                     }
@@ -637,7 +640,7 @@
 
     // arrow down
     if (!isBuilder) {
-        $('.mbr-arrow').on('click', function(e) {
+        $('.mbr-arrow:not([data-archive-section-arrow])').on('click', function(e) {
             var $next = $(e.target).closest('section').next();
             if($next.hasClass('engine')){
                 $next = $next.closest('section').next();
